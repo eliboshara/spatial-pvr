@@ -1,4 +1,4 @@
-# seats-votes curves in a polarized two-bloc electorate (figure 6).
+# seats-votes curves in a polarized two-bloc electorate (figure 10).
 # n = 6000 voters on [-1,1]^2 in two gaussian clusters, a fraction w around (-0.5, 0);
 # m = 300 candidates uniform on the square; k = 30 seats; 10 elections per w.
 # the seat share of the larger bloc is the fraction of winners with x < 0.

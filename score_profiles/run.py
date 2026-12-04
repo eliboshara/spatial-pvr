@@ -1,4 +1,4 @@
-# mean normalized score against the distance from the center (figure 5).
+# mean normalized score against the distance from the center (figure 4).
 # n = 500 voters uniform on the unit disc; m in {10, 100, 500, 2000} candidates, uniform or
 # gaussian conditioned on the disc. in every election the scores of sntv, 5-approval,
 # approval of the m/10 nearest candidates and borda are normalized so that each rule's

@@ -1,4 +1,4 @@
-# draws figures 1 and 2 from data/borda_surfaces.npz into figures/: borda_disc.pdf,
+# draws figures 2 and 3 from data/borda_surfaces.npz into figures/: borda_disc.pdf,
 # borda_square.pdf and square_contours.pdf.
 import os
 import sys

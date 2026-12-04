@@ -1,2 +1,4 @@
 __pycache__/
 .DS_Store
+# scottish ballots, cloned by cultures/run.py from github.com/mggg/scot-elex
+cultures/data/scot-elex/

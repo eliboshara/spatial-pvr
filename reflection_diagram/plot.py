@@ -1,4 +1,4 @@
-# schematic for the proof of theorem 4.1 (figure 13): (a) the partition of the disc by reflection
+# schematic for the proof of theorem 4.1 (figure 17): (a) the partition of the disc by reflection
 # across the bisector of two candidate positions x, y on a common ray, (b) and (c) the annuli
 # compared for a reflected pair of voters z, z'. writes figures/reflection.pdf; there is no data.
 import os

@@ -1,6 +1,6 @@
-# draws figures 8 and 9 from data/representativeness.npz into figures/:
-# metrics_uniform.pdf and metrics_gaussian.pdf (figure 8), quadrant_histograms.pdf and
-# quadrant_variance.pdf (figure 9).
+# draws figures 20 and 21 from data/representativeness.npz into figures/:
+# metrics_uniform.pdf and metrics_gaussian.pdf (figure 20), quadrant_histograms.pdf and
+# quadrant_variance.pdf (figure 21).
 import os
 import sys
 

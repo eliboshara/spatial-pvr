@@ -1,4 +1,4 @@
-# draws figure 5 from data/score_profiles.npz into figures/score_profiles.pdf.
+# draws figure 4 from data/score_profiles.npz into figures/score_profiles.pdf.
 # the wide gray band is the limit p_v/p_c of the local rules theorem.
 import os
 import sys

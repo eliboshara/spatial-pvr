@@ -1,4 +1,4 @@
-# draws figures 11 and 12 from data/borda_moments.npz into figures/: borda_mean.pdf and
+# draws figures 15 and 16 from data/borda_moments.npz into figures/: borda_mean.pdf and
 # borda_variance.pdf (disc, simulated against exact), square_mean.pdf and square_variance.pdf.
 import os
 import sys
