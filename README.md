@@ -10,24 +10,24 @@ cd seats_votes && python run.py && python plot.py
 | Folder | In the paper |
 |---|---|
 | `voronoi_cells` | Figure 1 (Section 1; no data) |
-| `borda_surfaces` | Figures 2 and 3 (Section 3.4) |
+| `factions` | Figure 2 (Sections 1 and 5.3) |
+| `borda_surfaces` | Figure 3 (Section 3.4) |
 | `score_profiles` | Figure 4 (Section 5.1) |
-| `calibration` | Figure 5 (Section 5.1 and Appendix C.4) |
-| `borda_centrism` | Figure 6 (Section 5.2) and Table 2 (Appendix C.5) |
+| `calibration` | Figure 5 (Section 5.1 and Appendix B.8) |
+| `borda_centrism` | Figure 6 (Section 5.2) and Table 3 (Appendix B.4) |
 | `winner_density` | Figure 7 (Section 5.3) |
-| `factions` | Figure 8 (Section 5.3) |
-| `dimensions` | Figure 9 (Section 5.4) |
-| `seats_votes` | Figure 10 (Section 5.5) |
-| `ballot_depth` | Figure 11 (Section 5.5) |
-| `cultures` | Figures 12 and 13 (Section 5.6 and Appendix C.6) |
-| `plurality_boundary` | Figure 14 (Appendix A.4) and Figure 19 (Appendix C.2) |
-| `borda_moments` | Figures 15 and 16 (Appendix A.5) |
-| `reflection_diagram` | Figure 17 (Appendix B.1; no data) |
-| `borda_winner` | Figure 18 (Appendix C.1) |
-| `representativeness` | Figures 20 and 21 (Appendix C.3) |
-| `borda_checks` | Numerical checks in Appendices A.3 and B.3 (no figure) |
+| `dimensions` | Figure 8 (Section 5.4) |
+| `seats_votes` | Figure 9 (Section 5.5) |
+| `ballot_depth` | Figure 10 (Section 5.5 and Appendix B.10) |
+| `cultures` | Figures 11 and 12 (Section 5.6 and Appendix B.11); `line_fit.py` fits the single-peaked elections on a line (Section 5.6) |
+| `reflection_diagram` | Figure 13 (Appendix A.2; no data) |
+| `borda_moments` | Figures 14 and 15 (Appendix B.2) |
+| `borda_winner` | Figure 16 (Appendix B.5) |
+| `plurality_boundary` | Figures 17 and 18 (Appendices B.6 and B.7) |
+| `representativeness` | Figures 19 and 20 (Appendix B.9) |
+| `borda_checks` | Numerical checks in Appendices B.3 and A.4 (no figure) |
 
-`common/elections.py` samples voters and candidates and runs the rules, `common/distributions.py` holds the other voter and candidate distributions, and `common/unfolding.py` fits maps to ranked ballots (Section 5.6 and Appendix C.6).
+`common/elections.py` samples voters and candidates and runs the rules, `common/distributions.py` holds the other voter and candidate distributions, and `common/unfolding.py` fits maps to ranked ballots (Section 5.6 and Appendix B.11).
 
 The statistical cultures of `cultures` are sampled with [prefsampling](https://github.com/COMSOC-Community/prefsampling). The Scottish council elections come from [scot-elex](https://github.com/mggg/scot-elex), which `cultures/run.py` clones into `cultures/data/scot-elex` on its first run (the ballots are not redistributed here), and are loaded with [VoteKit](https://github.com/mggg/VoteKit). `cultures/check_votekit.py` checks that the committees of `cultures/run.py` agree with VoteKit's own SNTV, block plurality and Borda elections on these ballots.
 

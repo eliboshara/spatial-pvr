@@ -1,5 +1,5 @@
-# sntv scores as voronoi cells (figure 1). voters are uniform on the unit disc and each supports
-# the nearest candidate, so given the candidates a candidate's expected first-choice score is n
+# first-place vote scores as voronoi cells (figure 1). voters are uniform on the unit disc and each
+# ranks the nearest candidate first, so given the candidates a candidate's expected first-place vote score is n
 # times the voter share of its voronoi cell, here the area of the cell inside the disc over pi.
 # each cell is colored by that score relative to the average candidate, m * area / pi, on a log
 # scale. left: m = 60 candidates uniform on the disc (p_v/p_c = 1); right: 60 gaussian
@@ -83,8 +83,9 @@ def plot():
     norm = Normalize(-LOG2_LIM, LOG2_LIM)
     with plt.rc_context(pl.print_rc()):
         fig = plt.figure(figsize=(WIDTH, 0.43 * WIDTH))
-        axes = [fig.add_axes([0.0, 0.03, 0.40, 0.84]), fig.add_axes([0.42, 0.03, 0.40, 0.84])]
-        cax = fig.add_axes([0.875, 0.12, 0.022, 0.66])
+        # the discs sit far enough apart that their titles do not run into each other
+        axes = [fig.add_axes([0.03, 0.03, 0.36, 0.80]), fig.add_axes([0.55, 0.03, 0.36, 0.80])]
+        cax = fig.add_axes([0.965, 0.12, 0.022, 0.62])
         for ax, (title, C) in zip(axes, panels):
             polys = cells_in_disc(C)
             rel = np.array([M * area(P) / np.pi for P in polys])
@@ -103,9 +104,9 @@ def plot():
         cb.set_ticklabels(["1/4", "1/2", "1", "2", "4"])
         cb.outline.set_linewidth(0.4)
         cb.ax.tick_params(width=0.5, length=2)
-        cb.set_label("score relative to the average", labelpad=3)
+        cb.set_label("first-place votes,\nrelative to the average", labelpad=3)
         os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
-        fig.savefig(os.path.join(HERE, "figures", "voronoi_sntv.pdf"))
+        fig.savefig(os.path.join(HERE, "figures", "voronoi_sntv.pdf"), bbox_inches="tight", pad_inches=0.02)
         plt.close(fig)
 
 

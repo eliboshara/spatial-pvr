@@ -1,9 +1,9 @@
 # numerical checks on the expected borda score quoted in the appendix.
 # beta(x) is the probability that a random voter prefers a candidate at x to a random opponent,
 # so the expected borda score is n(m-1) beta(x).
-# appendix a.3: voters and candidates uniform on [-1,1]^2; beta along seven rays and four
+# appendix b.3: voters and candidates uniform on [-1,1]^2; beta along seven rays and four
 # horizontal segments, by gauss-legendre quadrature in polar coordinates around x.
-# appendix b.3: voters at (+-1/2, 0) and candidates uniform on the unit disc; the range of s
+# appendix a.4: voters at (+-1/2, 0) and candidates uniform on the unit disc; the range of s
 # where beta((s,0)) > beta(0), and where the gain is largest.
 # writes data/borda_checks.json and prints the results.
 import json

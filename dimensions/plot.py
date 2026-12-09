@@ -1,4 +1,4 @@
-# draws figure 9 from data/dimensions.npz into figures/dimensions.pdf: the density of the
+# draws figure 8 from data/dimensions.npz into figures/dimensions.pdf: the density of the
 # winners' radial quantiles, relative to the voters, in 2, 5, 10 and 20 dimensions, for
 # candidates that follow the voters (top) or crowd the center (bottom). a density of one
 # everywhere means winners distributed like the voters.

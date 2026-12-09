@@ -1,4 +1,4 @@
-# expected borda score for uniform voters and candidates (figures 2 and 3), up to the constant
+# expected borda score for uniform voters and candidates (figure 3), up to the constant
 # n(m-1)/pi^2 on the unit disc and n(m-1)/16 on the square [-1,1]^2.
 # disc: the integral over y of delta sqrt(1 - delta^2) + asin(delta) + pi/2, by a riemann sum over a grid.
 # square: the integral over y of the area of the part of the square closer to x than to y,

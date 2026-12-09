@@ -1,4 +1,4 @@
-# where the winners lie in higher dimensions (figure 9).
+# where the winners lie in higher dimensions (figure 8).
 # voters gaussian N(0, I) in d in {2, 5, 10, 20} dimensions; candidates N(0, I) ("agree") or
 # N(0, 0.8^2 I) ("clash", candidates crowd the center). n = 2000 voters, m = 200 candidates,
 # k = 20 seats, 2000 elections per setting. rules: sntv, the limited vote with k = 5, the block

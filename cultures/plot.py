@@ -1,8 +1,9 @@
-# draws figures 12 and 13 from the files in data/ into figures/:
-# cultures_maps.pdf, one fitted map per culture and a scottish ward, with the voters (gray,
-# sized by the number casting each ballot), the candidates (circles) and the winners of sntv,
-# the block vote and k-borda; cultures_summary.pdf, how central and how spread out the winners of
-# each rule are in the maps of all elections; and prints the numbers quoted in section 5.6.
+# draws figures 11 and 12 from the files in data/ into figures/:
+# cultures_maps.pdf, the fitted maps of a euclidean and a single-peaked election and two scottish
+# wards, with the voters (gray, sized by the number casting each ballot) and the candidates
+# (circles, labeled by party in the scottish maps); cultures_summary.pdf, how spread out and how
+# central the winners of each rule are in the maps of all elections; and prints the numbers quoted
+# in section 5.6.
 import os
 import re
 import sys
@@ -48,12 +49,9 @@ def draw_map(ax, mp, fit, title, parties=None):
     w = mp["w"]
     size = 0.6 + 5.0 * np.sqrt(w / w.max())
     ax.scatter(V[:, 0], V[:, 1], s=size, color=VOTERS, alpha=0.45, linewidths=0, rasterized=True, zorder=1)
-    ax.scatter(C[:, 0], C[:, 1], s=7, facecolors="white", edgecolors=pl.MUTED, linewidths=0.4, zorder=2)
-    for r, size, z in (("kborda", 22, 3), ("block", 9, 4), ("sntv", 4, 5)):
-        st = MARK[r]
-        won = mp[f"won_{r}"]
-        ax.scatter(C[won, 0], C[won, 1], s=size, marker=st["marker"], facecolors="none" if r != "sntv" else st["color"],
-                   edgecolors=st["color"], linewidths=0.7, zorder=z)
+    big = len(C) > 30
+    ax.scatter(C[:, 0], C[:, 1], s=4.5 if big else 10, facecolors=pl.TEAL, edgecolors="white",
+               linewidths=0.25 if big else 0.35, zorder=2)
     if parties is not None:
         # one label per party at the mean position of its candidates, with parties that sit at
         # nearly the same point sharing a label
@@ -101,14 +99,12 @@ def plot_maps(res, maps):
             i = list(res["scot_files"]).index(ward + ".csv")
             council, year = ward.split("_")[0].capitalize(), ward.split("_")[1]
             draw_map(ax, mp, float(res["scot_fit"][i]), f"{council} {year}", parties=mp["parties"])
-        handles = [Line2D([], [], linestyle="none", marker=MARK[r]["marker"], color=MARK[r]["color"],
-                          markerfacecolor=MARK[r]["color"] if r == "sntv" else "none", markersize=ms, label=LABEL[r])
-                   for r, ms in (("sntv", 2.6), ("block", 3.2), ("kborda", 4.2))]
-        handles += [Line2D([], [], linestyle="none", marker="o", markerfacecolor="white", markeredgecolor=pl.MUTED,
-                           markersize=3, label="Candidates"),
-                    Line2D([], [], linestyle="none", marker="o", color=VOTERS, markersize=3, label="Voters")]
-        fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 1.0),
-                   fontsize=6, handletextpad=0.3, columnspacing=1.4)
+        handles = [Line2D([], [], linestyle="none", marker="o", markerfacecolor=pl.TEAL, markeredgecolor="white",
+                          markeredgewidth=0.35, markersize=3.4, label="Candidates"),
+                   Line2D([], [], linestyle="none", marker="o", color=VOTERS, markersize=3,
+                          label="Voters (sized by the number casting each ballot)")]
+        fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0),
+                   fontsize=6, handletextpad=0.3, columnspacing=1.8)
         fig.tight_layout(pad=0.2, w_pad=0.4, rect=(0, 0, 1, 0.9))
         os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
         fig.savefig(os.path.join(HERE, "figures", "cultures_maps.pdf"), bbox_inches="tight", pad_inches=0.02, dpi=600)
@@ -145,10 +141,11 @@ def plot_summary(res):
     rows, fit = summary_rows(res)
     plt.rcdefaults()
     with plt.rc_context({**pl.multipanel_rc(), "xtick.labelsize": 5.8, "ytick.labelsize": 6}):
-        fig, axes = plt.subplots(1, 2, figsize=(pl.TEXTWIDTH, 0.3 * pl.TEXTWIDTH), sharey=True)
+        fig, axes = plt.subplots(1, 2, figsize=(pl.TEXTWIDTH, 0.32 * pl.TEXTWIDTH), sharey=True)
         offsets = dict(zip(RULES, np.linspace(-0.28, 0.28, len(RULES))))
-        for ax, metric, xlabel in ((axes[0], "spread", "Mean distance between winners, relative to all candidates"),
-                                   (axes[1], "central", "Share of candidates closer to the voters' center")):
+        for ax, metric, title, xlabel in (
+                (axes[0], "spread", "Spread of the winners", "Mean distance between winners / all candidates"),
+                (axes[1], "central", "Centrality of the winners", "Share of candidates closer to the center")):
             for i, c in enumerate(rows):
                 for r in RULES:
                     v = res[f"{c}_{r}_{metric}"]
@@ -158,14 +155,15 @@ def plot_summary(res):
                     ax.plot([med], [y], linestyle="none", markersize=2.6, markeredgewidth=0.6, zorder=3, **MARK[r])
             ax.axvline(0.5 if metric == "central" else 1, color=pl.MUTED, linewidth=0.5, zorder=1)
             ax.set_xlabel(xlabel, fontsize=6)
+            ax.set_title(title, fontsize=6.5)
             pl.light_grid(ax, linewidth=0.5)
         axes[0].set_yticks(range(len(rows)))
         axes[0].set_yticklabels([f"{NAMES[c]} ({fit[c]:.2f})" for c in rows])
         axes[0].invert_yaxis()
         handles = [Line2D([], [], linestyle="none", markersize=3, label=LABEL[r], **MARK[r]) for r in RULES]
-        fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.55, 1.04),
+        fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.58, 1.05),
                    fontsize=6, handletextpad=0.3, columnspacing=1.4)
-        fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.93), w_pad=0.8)
+        fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.93), w_pad=3.0)
         fig.savefig(os.path.join(HERE, "figures", "cultures_summary.pdf"), bbox_inches="tight", pad_inches=0.02)
         plt.close(fig)
 

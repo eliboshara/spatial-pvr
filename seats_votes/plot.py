@@ -1,4 +1,4 @@
-# draws figure 10 from data/seats_votes.json into figures/seats_votes.pdf.
+# draws figure 9 from data/seats_votes.json into figures/seats_votes.pdf.
 import json
 import os
 import sys

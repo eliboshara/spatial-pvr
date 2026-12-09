@@ -1,7 +1,8 @@
 # draws figure 5 from data/calibration.npz into figures/calibration.pdf. left: mean normalized
-# first-choice score against p_v/p_c for six pairs of voter and candidate distributions in the
+# first-place vote score against p_v/p_c for six pairs of voter and candidate distributions in the
 # plane, with m = 100 (open) and m = 1000 (filled) candidates; the diagonal is the limit of
-# theorem 4.3. right: slope of the log mean score against log p_v/p_c as m grows, in d dimensions.
+# theorem 4.3. right: slope of the log mean score against log p_v/p_c as m grows, in d dimensions;
+# the gray line at slope one is the limit of theorem 4.3.
 import os
 import sys
 
@@ -42,7 +43,7 @@ def plot(res):
         a.set_xlim(*lim)
         a.set_ylim(*lim)
         a.set_xlabel("$p_v/p_c$ at the candidate")
-        a.set_ylabel("Mean normalized first-choice score")
+        a.set_ylabel("Mean normalized first-place vote score")
         pl.light_grid(a, linewidth=0.5)
         handles = [Line2D([], [], linestyle="none", marker=mk, color=pl.RULE_TERRA, markersize=3 if mk != "*" else 4.2,
                           label=label) for label, mk in PAIRS.values()]
@@ -57,6 +58,7 @@ def plot(res):
                 b.annotate("$d \\leq 3$" if d == 3 else f"$d = {d}$", (ms[-1], y[-1]), xytext=(4, 3 if d == 3 else -1),
                            textcoords="offset points", fontsize=5.6, color=c, va="center")
         b.axhline(1, color=pl.GRAY, linewidth=2.6, alpha=0.45, zorder=1)
+        b.text(330, 0.955, "Limit", fontsize=5.8, color=pl.MUTED, ha="left", va="top")
         b.axhline(0, color=pl.MUTED, linewidth=0.5)
         b.set_xscale("log")
         b.set_xlim(20, 9000)

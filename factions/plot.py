@@ -1,4 +1,4 @@
-# draws figure 8 from data/factions.npz into figures/factions.pdf: where the winners of each rule
+# draws figure 2 from data/factions.npz into figures/factions.pdf: where the winners of each rule
 # lie, for three factions of voters (gray contours) and candidates that follow the voters (top)
 # or are uniform (bottom), with each rule's seat shares by faction.
 import os

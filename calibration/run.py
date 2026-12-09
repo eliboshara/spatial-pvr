@@ -1,4 +1,4 @@
-# do normalized scores follow p_v/p_c? (figure 5, appendix c.4)
+# do normalized scores follow p_v/p_c? (figure 5, appendix b.8)
 # part 1, the plane: six pairs of voter and candidate distributions, where voters and candidates
 # agree or clash: uniform voters on the unit disc with gaussian candidates (figure 4), three
 # factions with uniform candidates and the reverse, an elongated gaussian electorate with round
@@ -8,7 +8,7 @@
 # score are recorded with p_v/p_c at its position, and averaged in bins of log p_v/p_c.
 # part 2, dimension: voters N(0, I) and candidates N(0, 0.8^2 I) in d in {1, 2, 3, 5, 10, 20},
 # m in {30, 100, 300, 1000, 3000}, n = 20 m; the slope of the log of the mean normalized
-# first-choice score against log p_v/p_c, which tends to one as m grows (theorem 4.3).
+# first-place vote score against log p_v/p_c, which tends to one as m grows (theorem 4.3).
 # writes data/calibration.npz.
 import os
 

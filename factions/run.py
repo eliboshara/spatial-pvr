@@ -1,4 +1,4 @@
-# where the winners lie in an electorate of three factions (figure 8).
+# where the winners lie in an electorate of three factions (figure 2).
 # voters: a mixture of three gaussian factions with 50%, 30% and 20% of the voters, standard
 # deviation 0.25, centered on the circle of radius 0.7 (at 90, 210 and 330 degrees).
 # candidates either follow the voters ("agree") or are uniform on the disc of radius 1.4

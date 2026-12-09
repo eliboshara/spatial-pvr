@@ -1,10 +1,13 @@
-# draws figures 15 and 16 from data/borda_moments.npz into figures/: borda_mean.pdf and
-# borda_variance.pdf (disc, simulated against exact), square_mean.pdf and square_variance.pdf.
+# draws figures 14 and 15 from data/borda_moments.npz into figures/: borda_moments_disc.pdf, the
+# monte carlo mean (top) and variance (bottom) of the borda score on the unit disc against the
+# exact values, and borda_moments_square.pdf, the monte carlo mean (left) and variance (right) on
+# the unit square [-1,1]^2.
 import os
 import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
 from matplotlib.ticker import EngFormatter, MaxNLocator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,79 +15,85 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 from common import plotting as pl
 
 N_VALUES, M_VALUES = [100, 500, 1000], [2, 5, 10]
-CURVES_WIDTH, GRID_WIDTH = 0.92 * pl.TEXTWIDTH, 0.48 * pl.TEXTWIDTH
+DISC_WIDTH, SQUARE_WIDTH = 0.9 * pl.TEXTWIDTH, pl.TEXTWIDTH
 FIGURES = os.path.join(HERE, "figures")
+COLORS = pl.ramp(pl.RULE_OCHRE, (0.82, 0.62, 0.40))  # n = 100, 500, 1000 from light to dark, the borda hue of the paper
 
 
 def exact_variance(p1, p2, p3, n, m):
     return n * (m - 1) * (p1 + (n - 1) * p2 + (m - 2) * p3 - (n + m - 2) * p1 ** 2)
 
 
-def plot_curves(radii, sim, exact_fn, x_exact, ylabel, title, fname):
-    with plt.rc_context(pl.print_rc()):
-        fig, axes = plt.subplots(1, len(M_VALUES), figsize=(CURVES_WIDTH, 2.05), sharey=True)
-        colors = plt.cm.viridis(np.linspace(0, 0.9, len(N_VALUES)))
-        for ax, m in zip(axes, M_VALUES):
-            for c, n in zip(colors, N_VALUES):
-                ax.plot(radii, sim[(m, n)], label=rf"Simulated ($n={n}$)", color=c, linestyle="-")
-                ax.plot(x_exact, exact_fn(n, m), label=rf"True ($n={n}$)", color=c, linestyle="--")
-            ax.set_title(rf"$m = {m}$")
-            ax.set_xlabel(r"$r$", labelpad=1)
-            ax.grid(True, linestyle="--", alpha=0.6)
-            ax.set_xlim(0, 1)
-        axes[0].set_ylabel(ylabel)
-        fig.suptitle(title, fontweight="bold", y=1.03)
-        handles, labels = axes[0].get_legend_handles_labels()
-        fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=len(N_VALUES), fancybox=True,
-                   handlelength=2.2, columnspacing=1.5)
-        fig.tight_layout(rect=[0, 0.16, 1, 1], pad=0.3, w_pad=0.6)
-        fig.savefig(os.path.join(FIGURES, fname), bbox_inches="tight", pad_inches=0.02)
-        plt.close(fig)
-
-
-def plot_square_grid(results, title, fname, res=40):
-    with plt.rc_context(pl.print_rc()):
-        fig, axes = plt.subplots(len(M_VALUES), len(N_VALUES), figsize=(GRID_WIDTH, 0.93 * GRID_WIDTH),
-                                 sharex=True, sharey=True)
-        fig.suptitle(title, fontweight="bold", fontsize=7)
-        for col, m in enumerate(M_VALUES):
-            for row, n in enumerate(N_VALUES):
-                ax = axes[row, col]
-                im = ax.imshow(results[(m, n)].reshape(res, res), extent=[-1, 1, -1, 1], origin="lower", cmap="viridis")
-                cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-                cb.locator = MaxNLocator(3)
-                cb.formatter = EngFormatter(sep="")
-                cb.update_ticks()
-                cb.ax.tick_params(labelsize=5.5, length=1.5, width=0.4, pad=1)
-                cb.outline.set_linewidth(0.4)
-                ax.set_xticks([-1, 0, 1])
-                ax.set_yticks([-1, 0, 1])
-                ax.tick_params(labelsize=5.5, length=1.5, pad=1)
-                if col == 0:
-                    ax.set_ylabel(rf"$n = {n}$", labelpad=1)
-                if row == 0:
-                    ax.set_title(rf"$m = {m}$", pad=2)
-        fig.supxlabel(r"$x_1$", fontsize=7, y=0.005)
-        fig.supylabel(r"$x_2$", fontsize=7, x=0.005)
-        fig.tight_layout(rect=[0.03, 0.03, 1, 1], pad=0.2, h_pad=0.3, w_pad=0.1)
-        fig.savefig(os.path.join(FIGURES, fname), bbox_inches="tight", pad_inches=0.02)
-        plt.close(fig)
-
-
-def plot(data):
+def plot_disc(data):
     unpack = lambda name: {(m, n): data[f"{name}_{m}_{n}"] for m in M_VALUES for n in N_VALUES}
     radii, xs, base, r_vals = data["radii"], data["xs"], data["base"], data["r_vals"]
     p1, p2, p3 = data["p1"], data["p2"], data["p3"]
-    os.makedirs(FIGURES, exist_ok=True)
-    plot_curves(radii, unpack("mean"), lambda n, m: n * (m - 1) / np.pi ** 2 * base, xs, "Expectation",
-                "Monte Carlo Estimation vs. Theoretical Expectation", "borda_mean.pdf")
-    plot_curves(radii, unpack("var"), lambda n, m: exact_variance(p1, p2, p3, n, m), r_vals, "Variance",
-                "Monte Carlo Estimation vs. Theoretical Variance", "borda_variance.pdf")
-    plot_square_grid(unpack("mean_sq"), "Monte Carlo Estimation of Expected Borda Score\nin the Unit Square",
-                     "square_mean.pdf")
-    plot_square_grid(unpack("var_sq"), "Monte Carlo Estimation of Variance of Borda Score\nin the Unit Square",
-                     "square_variance.pdf")
+    rows = [("Mean score", unpack("mean"), xs, lambda n, m: n * (m - 1) / np.pi ** 2 * base),
+            ("Variance", unpack("var"), r_vals, lambda n, m: exact_variance(p1, p2, p3, n, m))]
+    plt.rcdefaults()
+    with plt.rc_context(pl.multipanel_rc()):
+        fig, axes = plt.subplots(2, 3, figsize=(DISC_WIDTH, 0.52 * DISC_WIDTH), sharex=True)
+        for i, (name, sim, x_exact, exact) in enumerate(rows):
+            for j, m in enumerate(M_VALUES):
+                ax = axes[i, j]
+                for c, n in zip(COLORS, N_VALUES):
+                    ax.plot(radii, sim[(m, n)], color=c, linewidth=1.0)
+                    ax.plot(x_exact, exact(n, m), color=pl.INK, linewidth=0.6, linestyle=(0, (2.5, 2)))
+                ax.set_xlim(0, 1)
+                ax.set_ylim(0, None)
+                ax.yaxis.set_major_locator(MaxNLocator(3))
+                ax.yaxis.set_major_formatter(EngFormatter(sep=""))
+                pl.light_grid(ax, linewidth=0.5)
+                if i == 0:
+                    ax.set_title(f"$m = {m}$")
+                if j == 0:
+                    ax.set_ylabel(name)
+        fig.supxlabel("Distance $r$ of the candidate from the center", fontsize=7, y=0.02)
+        handles = [Line2D([], [], color=c, linewidth=1.0, label=f"$n = {n}$") for c, n in zip(COLORS, N_VALUES)]
+        handles += [Line2D([], [], color=pl.INK, linewidth=0.6, linestyle=(0, (2.5, 2)), label="Exact")]
+        fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0),
+                   handlelength=2.0, columnspacing=1.6)
+        fig.tight_layout(rect=(0, 0.03, 1, 0.93), pad=0.3, h_pad=0.6, w_pad=0.8)
+        fig.savefig(os.path.join(FIGURES, "borda_moments_disc.pdf"), bbox_inches="tight", pad_inches=0.02)
+        plt.close(fig)
+
+
+def plot_square(data, res=40):
+    unpack = lambda name: {(m, n): data[f"{name}_{m}_{n}"] for m in M_VALUES for n in N_VALUES}
+    plt.rcdefaults()
+    with plt.rc_context({**pl.print_rc(), "xtick.labelsize": 5.5, "ytick.labelsize": 5.5}):
+        fig = plt.figure(figsize=(SQUARE_WIDTH, 0.5 * SQUARE_WIDTH))
+        for k, (sub, (name, key)) in enumerate(zip(fig.subfigures(1, 2, wspace=0.04),
+                                                   (("Mean", "mean_sq"), ("Variance", "var_sq")))):
+            results = unpack(key)
+            axes = sub.subplots(3, 3, sharex=True, sharey=True)
+            for col, m in enumerate(M_VALUES):
+                for row, n in enumerate(N_VALUES):
+                    ax = axes[row, col]
+                    im = ax.imshow(results[(m, n)].reshape(res, res), extent=[-1, 1, -1, 1], origin="lower",
+                                   cmap="viridis", rasterized=True)
+                    cb = sub.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+                    cb.locator = MaxNLocator(2)
+                    cb.formatter = EngFormatter(sep="")
+                    cb.update_ticks()
+                    cb.ax.tick_params(labelsize=5, length=1.5, width=0.4, pad=1)
+                    cb.outline.set_linewidth(0.3)
+                    ax.set_xticks([-1, 1])
+                    ax.set_yticks([-1, 1])
+                    ax.tick_params(length=1.5, pad=1)
+                    for sp in ax.spines.values():
+                        sp.set_linewidth(0.3)
+                    if row == 0:
+                        ax.set_title(f"$m = {m}$", fontsize=6.5, pad=2)
+                    if col == 0 and k == 0:
+                        ax.set_ylabel(f"$n = {n}$", fontsize=6.5, labelpad=1)
+            sub.suptitle(f"{name} of the Borda score", fontsize=7)
+        fig.savefig(os.path.join(FIGURES, "borda_moments_square.pdf"), bbox_inches="tight", pad_inches=0.02, dpi=600)
+        plt.close(fig)
 
 
 if __name__ == "__main__":
-    plot(dict(np.load(os.path.join(HERE, "data", "borda_moments.npz"))))
+    data = dict(np.load(os.path.join(HERE, "data", "borda_moments.npz")))
+    os.makedirs(FIGURES, exist_ok=True)
+    plot_disc(data)
+    plot_square(data)

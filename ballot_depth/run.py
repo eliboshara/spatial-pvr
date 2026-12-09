@@ -1,8 +1,8 @@
 # ballot depth against field size and committee size: k-approval with k approvals per voter,
 # m candidates and k seats, over a grid in which the ratios k/m and k/k vary independently
-# (figure 11). m in {100, 400, 1600}; k = m/40, m/20, m/10 and m/5; k = 1, 2, 4, ... up to m/2.
+# (figure 10). m in {100, 400, 1600}; k = m/40, m/20, m/10 and m/5; k = 1, 2, 4, ... up to m/2.
 # two electorates, each with n = 10000 voters and candidates uniform on its domain:
-# - two blocs as in figure 10 (60% of the voters around (-0.5, 0), the rest around (0.5, 0), on
+# - two blocs as in figure 9 (60% of the voters around (-0.5, 0), the rest around (0.5, 0), on
 #   [-1,1]^2): the seat share of the larger bloc, the fraction of winners with x < 0;
 # - voters uniform on the unit disc: how one-sided the committee is, measured by the distance of
 #   the winners' mean position from the center, times sqrt(2k) so that a random committee of

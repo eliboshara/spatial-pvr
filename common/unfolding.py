@@ -7,9 +7,10 @@
 #     (1/W) sum_i w_i sum_(a over b) log(1 + exp(g (|v_i - c_a|^2 - |v_i - c_b|^2)))
 #         + lam (1/W) sum_i w_i |v_i|^2,
 # where identical ballots share a point, with the number of voters casting them as their weight
-# w_i (W is the total). the candidates are centered and scaled to unit root mean square, which
-# rules out the degenerate fits in which all candidates collapse to one point, and the scale g of
-# the loss is fitted too (between 0.1 and 1000). the fit starts from classical multidimensional
+# w_i (W is the total; appendix b.11 writes kappa for g and gamma for lam = penalty = 0.05).
+# the candidates are centered and scaled to unit root mean square, which rules out the
+# degenerate fits in which all candidates collapse to one point, and the scale g of the loss (the
+# sharpness factor) is fitted too (between 0.1 and 1000). the fit starts from classical multidimensional
 # scaling of the candidates by the mean difference of their positions on the ballots, with each
 # voter at the mean of their top three candidates, and runs l-bfgs.
 import numpy as np

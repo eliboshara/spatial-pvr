@@ -1,10 +1,12 @@
 # draws figure 6 from data/borda_centrism.npz into figures/borda_centrism.pdf and prints the
-# table of appendix c.5 (table 2). left: the expected borda score along rays from the center, relative to
+# table of appendix b.4 (table 3). left: the expected borda score along rays from the center, relative to
 # its value at the center, for voters and candidates following the same distribution (the
 # highest profile over the rays of each electorate). right: for two gaussian blocs of voters at
-# (+-s, 0) with standard deviation sigma and candidates uniform on the unit disc, the position
-# where the expected borda score is nonincreasing along the axis through the blocs and the
-# perpendicular axis (centrist) or not; the black segment is the only part covered by theorem 4.2.
+# (+-s, 0) with standard deviation sigma and candidates uniform on the unit disc, one cell per
+# grid point (s, sigma): provably center-monotone (black; theorem 4.2 covers point blocs with
+# s <= 1/3), numerically center-monotone (the expected borda score is nonincreasing along the axis
+# through the blocs and the perpendicular axis), or numerically approximately center-monotone
+# (leaving the center gains at most the printed percentage of the score).
 import os
 import sys
 
@@ -12,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
@@ -46,10 +49,25 @@ def table(res):
         print(f"{NAMES[name]} & " + " & ".join(f"{x:.2e}" for x in row) + f" & {err:.1e}")
 
 
-def centrist(res):
+def center_monotone(res):
     # true where the expected borda score is nonincreasing along both axes, for every (sigma, s)
     beta = res["blocs_beta"]
     return np.all(np.diff(beta, axis=-1) <= 1e-12, axis=(-1, -2))
+
+
+def center_gain(res):
+    # largest gain from leaving the center along either axis, relative to the score at the center
+    beta = res["blocs_beta"]
+    return np.max(beta.max(-1) / beta[..., 0] - 1, axis=-1)
+
+
+def classes(res):
+    # 0: numerically approximately center-monotone, 1: numerically center-monotone,
+    # 2: provably center-monotone (theorem 4.2: point blocs, sigma = 0, with s <= 1/3)
+    S, SIG = res["blocs_s"], res["blocs_sigma"]
+    out = center_monotone(res).astype(int)
+    out[np.ix_(SIG == 0, S <= 1 / 3 + 1e-9)] = 2
+    return out
 
 
 def plot(res):
@@ -69,19 +87,24 @@ def plot(res):
         a.legend(handles=[Line2D([], [], color=c, linestyle=ls, linewidth=1.0, label=lab)
                           for lab, (_, c, ls) in GROUPS.items()], fontsize=5.5, frameon=False, loc="lower left")
         S, SIG = res["blocs_s"], res["blocs_sigma"]
-        ok = centrist(res)
+        cls = classes(res)
+        gain = center_gain(res)[cls == 0].max()
+        print(f"largest gain from leaving the center in the red cells: {100 * gain:.2f}%")
         ds, dg = S[1] - S[0], SIG[1] - SIG[0]
-        cmap = ListedColormap([pl.ramp(pl.RULE_TERRA)[1], "#efe7cf"])
-        b.imshow(ok.astype(float), origin="lower", aspect="auto", cmap=cmap, vmin=0, vmax=1,
-                 extent=(S[0] - ds / 2, S[-1] + ds / 2, SIG[0] - dg / 2, SIG[-1] + dg / 2), interpolation="nearest")
-        b.plot([0, 1 / 3], [0, 0], color=pl.INK, linewidth=2.6, solid_capstyle="butt", clip_on=False, zorder=3)
-        b.annotate("Theorem 4.2", (1 / 6, 0.0), xytext=(1 / 6, 0.06), ha="center", fontsize=5.6,
-                   arrowprops=dict(arrowstyle="-", color=pl.INK, linewidth=0.5))
-        b.annotate("not centrist", (0.54, 0.02), xytext=(0.72, 0.08), ha="left", fontsize=5.6,
-                   arrowprops=dict(arrowstyle="-", color=pl.INK, linewidth=0.5))
-        b.text(0.5, 0.2, "centrist", ha="center", fontsize=6.5, color=pl.MUTED)
-        b.set_xlim(S[0] - ds / 2, S[-1] + ds / 2)
-        b.set_ylim(SIG[0] - dg / 2, SIG[-1] + dg / 2)
+        s_edges = np.r_[S - ds / 2, S[-1] + ds / 2]
+        g_edges = np.r_[SIG - dg / 2, SIG[-1] + dg / 2]
+        colors = [pl.ramp(pl.RULE_TERRA, lightness=(0.80,))[0], "#efe7cf", pl.INK]
+        b.pcolormesh(s_edges, g_edges, cls, cmap=ListedColormap(colors), vmin=-0.5, vmax=2.5,
+                     edgecolors="white", linewidth=0.3)
+        pct = np.ceil(10000 * gain) / 100
+        labels = ["Provably center-monotone (Theorem 4.2)", "Numerically center-monotone",
+                  f"Numerically approximately center-monotone\n(leaving the center gains at most {pct:g}%)"]
+        b.legend(handles=[Patch(facecolor=c, edgecolor=pl.MUTED, linewidth=0.3, label=lab)
+                          for c, lab in zip(colors[::-1], labels)], loc="upper right", fontsize=5.3,
+                 frameon=True, framealpha=1, facecolor="white", edgecolor="none", handlelength=1.2,
+                 handleheight=1.0, borderaxespad=0.4)
+        b.set_xlim(s_edges[0], s_edges[-1])
+        b.set_ylim(g_edges[0], g_edges[-1])
         b.set_xlabel("Distance $s$ of each bloc from the center")
         b.set_ylabel("Standard deviation $\\sigma$ of each bloc")
         fig.tight_layout(pad=0.3, w_pad=1.0)

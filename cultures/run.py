@@ -1,4 +1,4 @@
-# statistical cultures and real elections, fitted with maps (figures 12 and 13).
+# statistical cultures and real elections, fitted with maps (figures 11 and 12).
 # synthetic elections: n = 500 voters, m = 100 candidates, k = 10 seats, 100 elections from each
 # of seven statistical cultures sampled with prefsampling: euclidean in two and ten dimensions
 # (voters and candidates uniform on the cube), single-peaked (conitzer), normalized mallows with
@@ -12,7 +12,7 @@
 # every election is fitted with a map (common/unfolding.py), and the winners are located in it:
 # the share of candidates closer to the voters' mean position than each winner (centrality),
 # their mean distance to that center and their mean pairwise distance, both relative to all
-# candidates, and, for sntv, how well first-choice scores follow the voters in each candidate's
+# candidates, and, for sntv, how well first-place vote scores follow the voters in each candidate's
 # voronoi cell of the map and the ratio of voter to candidate density there.
 # writes data/cultures.npz and data/scottish.npz (one row per election), and data/maps.npz and
 # data/scottish_maps.npz (maps of the first three elections of each culture and of the scottish
@@ -61,7 +61,7 @@ def sample_culture(name, seed):
 
 
 def scores(ballots, w, m, K, k):
-    # first-choice, limited-vote (top K), block-vote (top k) and borda scores; on a ballot of
+    # first-place, limited-vote (top K), block-vote (top k) and borda scores; on a ballot of
     # length L, unranked candidates share the borda points of positions L+1, ..., m
     sc = {r: np.zeros(m) for r in ("sntv", "limited", "block", "kborda")}
     for b, wi in zip(ballots, w):
@@ -145,7 +145,7 @@ def scottish_trial(path):
     ballots, w, m, k, parties, ward = load_scottish(path)
     seed = sum(map(ord, os.path.basename(path)))
     out = analyze(ballots, w, m, k, 2, seed)
-    # largest party by first choices: its first-choice share and its seat share under each rule
+    # largest party by first-place votes: its first-place share and its seat share under each rule
     fc = scores(ballots, w, m, 2, k)["sntv"]
     names = sorted(set(parties))
     party_fc = {p: fc[[i for i in range(m) if parties[i] == p]].sum() for p in names}

@@ -1,4 +1,4 @@
-# draws figure 11 from data/ballot_depth.npz into figures/ballot_depth.pdf. the seat share of the
+# draws figure 10 from data/ballot_depth.npz into figures/ballot_depth.pdf. the seat share of the
 # larger bloc (60% of the voters) and the one-sidedness of committees in a uniform electorate,
 # each against k/k and against k/m, one curve per committee size k/m. the outcome collapses onto
 # one curve against the ratio that governs it.
