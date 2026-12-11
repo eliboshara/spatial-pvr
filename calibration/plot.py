@@ -58,7 +58,7 @@ def plot(res):
                 b.annotate("$d \\leq 3$" if d == 3 else f"$d = {d}$", (ms[-1], y[-1]), xytext=(4, 3 if d == 3 else -1),
                            textcoords="offset points", fontsize=5.6, color=c, va="center")
         b.axhline(1, color=pl.GRAY, linewidth=2.6, alpha=0.45, zorder=1)
-        b.text(330, 0.955, "Limit", fontsize=5.8, color=pl.MUTED, ha="left", va="top")
+        b.text(23, 0.955, "Limit", fontsize=5.8, color=pl.MUTED, ha="left", va="top")
         b.axhline(0, color=pl.MUTED, linewidth=0.5)
         b.set_xscale("log")
         b.set_xlim(20, 9000)

@@ -1,4 +1,4 @@
-# representativeness of small committees (figures 19 and 20, appendix b.9).
+# representativeness of small committees (figures 17 and 18, appendix b.9).
 # n = 500 voters uniform on the unit disc; m in {20, 100, 250, 500} candidates, uniform or
 # gaussian conditioned on the disc; k = m/10 seats; 2500 elections per setting. the benchmark
 # is k points drawn from the voter distribution. for every committee we record the average and

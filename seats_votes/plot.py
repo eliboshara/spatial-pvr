@@ -34,10 +34,8 @@ def plot(res):
                         markerfacecolor=col if filled else "white", markeredgewidth=0.8)
         ax.set_xlim(0.47, 0.83)
         ax.set_ylim(0.4, 1.03)
-        p0, p1 = ax.transData.transform([(0.6, 0.6), (0.7, 0.7)])
-        angle = np.degrees(np.arctan2(p1[1] - p0[1], p1[0] - p0[0]))
-        ax.text(0.725, 0.68, "Seats = votes", rotation=angle, rotation_mode="anchor", ha="center", va="top",
-                fontsize=6, color=pl.MUTED)
+        # horizontal label just below the diagonal, where no curve or error bar passes
+        ax.text(0.755, 0.725, "Seats = votes", ha="left", va="top", fontsize=6, color=pl.MUTED)
         ax.set_xlabel("Vote share of the larger bloc")
         ax.set_ylabel("Seat share of the larger bloc")
         ax.legend(loc="upper left", frameon=False, fontsize=5.8, handlelength=2.2, borderaxespad=0.2)

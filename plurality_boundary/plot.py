@@ -1,4 +1,4 @@
-# draws figure 17 (normalized_plurality.pdf and boundary_profile.pdf) and figure 18
+# draws figure 15 (normalized_plurality.pdf and boundary_profile.pdf) and figure 16
 # (boundary_level_sets.pdf, level sets of the area function in the boundary profile) into figures/.
 import os
 import sys

@@ -1,7 +1,7 @@
-# draws figures 19 and 20 from data/representativeness.npz into figures/: metrics.pdf, four
+# draws figures 17 and 18 from data/representativeness.npz into figures/: metrics.pdf, four
 # statistics of the committees against the number of candidates, for uniform (top) and gaussian
-# (bottom) candidates (figure 19), and quadrants.pdf, the number of winners per quadrant for
-# uniform candidates and the variance of these counts for both candidate distributions (figure 20).
+# (bottom) candidates (figure 17), and quadrants.pdf, the number of winners per quadrant for
+# uniform candidates and the variance of these counts for both candidate distributions (figure 18).
 import os
 import sys
 

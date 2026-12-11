@@ -1,4 +1,4 @@
-# draws figure 16 from data/borda_winner.npz into figures/borda_winner.pdf: the probability that
+# draws figure 14 from data/borda_winner.npz into figures/borda_winner.pdf: the probability that
 # the borda winner lies within distance r of the center, against the approximation 1 - (1 - r^2)^m.
 import os
 import sys

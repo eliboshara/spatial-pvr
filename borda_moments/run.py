@@ -1,4 +1,4 @@
-# mean and variance of the borda score of a candidate at a fixed position (figures 14 and 15).
+# mean and variance of the borda score of a candidate at a fixed position (figures 12 and 13).
 # monte carlo estimates, with the voters and the m - 1 opponents resampled in every replicate,
 # for n in {100, 500, 1000} and m in {2, 5, 10}. on the unit disc the candidate moves along
 # [0,1] x {0} and the estimates are compared with the exact mean and variance of proposition 3.1;

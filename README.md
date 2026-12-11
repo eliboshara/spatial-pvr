@@ -18,17 +18,14 @@ cd seats_votes && python run.py && python plot.py
 | `winner_density` | Figure 7 (Section 5.3) |
 | `dimensions` | Figure 8 (Section 5.4) |
 | `seats_votes` | Figure 9 (Section 5.5) |
-| `ballot_depth` | Figure 10 (Section 5.5 and Appendix B.10) |
-| `cultures` | Figures 11 and 12 (Section 5.6 and Appendix B.11); `line_fit.py` fits the single-peaked elections on a line (Section 5.6) |
-| `reflection_diagram` | Figure 13 (Appendix A.2; no data) |
-| `borda_moments` | Figures 14 and 15 (Appendix B.2) |
-| `borda_winner` | Figure 16 (Appendix B.5) |
-| `plurality_boundary` | Figures 17 and 18 (Appendices B.6 and B.7) |
-| `representativeness` | Figures 19 and 20 (Appendix B.9) |
+| `ballot_depth` | Figure 10 (Section 5.5); `symmetry_check.py` gives the one-sidedness check quoted in Section 5.5 (no figure) |
+| `reflection_diagram` | Figure 11 (Appendix A.2; no data) |
+| `borda_moments` | Figures 12 and 13 (Appendix B.2) |
+| `borda_winner` | Figure 14 (Appendix B.5) |
+| `plurality_boundary` | Figures 15 and 16 (Appendices B.6 and B.7) |
+| `representativeness` | Figures 17 and 18 (Appendix B.9) |
 | `borda_checks` | Numerical checks in Appendices B.3 and A.4 (no figure) |
 
-`common/elections.py` samples voters and candidates and runs the rules, `common/distributions.py` holds the other voter and candidate distributions, and `common/unfolding.py` fits maps to ranked ballots (Section 5.6 and Appendix B.11).
-
-The statistical cultures of `cultures` are sampled with [prefsampling](https://github.com/COMSOC-Community/prefsampling). The Scottish council elections come from [scot-elex](https://github.com/mggg/scot-elex), which `cultures/run.py` clones into `cultures/data/scot-elex` on its first run (the ballots are not redistributed here), and are loaded with [VoteKit](https://github.com/mggg/VoteKit). `cultures/check_votekit.py` checks that the committees of `cultures/run.py` agree with VoteKit's own SNTV, block plurality and Borda elections on these ballots.
+`common/elections.py` samples voters and candidates and runs the rules, and `common/distributions.py` holds the other voter and candidate distributions.
 
 All random seeds are fixed.

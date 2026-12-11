@@ -1,4 +1,4 @@
-# where the single borda winner lies (figure 16, appendix b.5).
+# where the single borda winner lies (figure 14, appendix b.5).
 # n = 1000 voters and m in {1, 5, 10, 25, 50, 100} candidates uniform on the unit disc,
 # 1000 elections per m. writes the distance of each winner from the center to data/borda_winner.npz.
 import os

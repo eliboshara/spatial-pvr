@@ -1,4 +1,4 @@
-# draws figures 14 and 15 from data/borda_moments.npz into figures/: borda_moments_disc.pdf, the
+# draws figures 12 and 13 from data/borda_moments.npz into figures/: borda_moments_disc.pdf, the
 # monte carlo mean (top) and variance (bottom) of the borda score on the unit disc against the
 # exact values, and borda_moments_square.pdf, the monte carlo mean (left) and variance (right) on
 # the unit square [-1,1]^2.

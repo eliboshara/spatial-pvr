@@ -6,7 +6,7 @@
 # grid point (s, sigma): provably center-monotone (black; theorem 4.2 covers point blocs with
 # s <= 1/3), numerically center-monotone (the expected borda score is nonincreasing along the axis
 # through the blocs and the perpendicular axis), or numerically approximately center-monotone
-# (leaving the center gains at most the printed percentage of the score).
+# (leaving the center gains at most the percentage printed to the console, 0.32%, section 5.2).
 import os
 import sys
 
@@ -96,9 +96,8 @@ def plot(res):
         colors = [pl.ramp(pl.RULE_TERRA, lightness=(0.80,))[0], "#efe7cf", pl.INK]
         b.pcolormesh(s_edges, g_edges, cls, cmap=ListedColormap(colors), vmin=-0.5, vmax=2.5,
                      edgecolors="white", linewidth=0.3)
-        pct = np.ceil(10000 * gain) / 100
         labels = ["Provably center-monotone (Theorem 4.2)", "Numerically center-monotone",
-                  f"Numerically approximately center-monotone\n(leaving the center gains at most {pct:g}%)"]
+                  "Numerically approximately center-monotone"]
         b.legend(handles=[Patch(facecolor=c, edgecolor=pl.MUTED, linewidth=0.3, label=lab)
                           for c, lab in zip(colors[::-1], labels)], loc="upper right", fontsize=5.3,
                  frameon=True, framealpha=1, facecolor="white", edgecolor="none", handlelength=1.2,

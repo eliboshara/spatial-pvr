@@ -1,4 +1,4 @@
-# plurality on the unit disc with uniform voters and candidates (figures 17 and 18, appendices b.6 and b.7).
+# plurality on the unit disc with uniform voters and candidates (figures 15 and 16, appendices b.6 and b.7).
 # computes the normalized expected plurality score p(x)/(n/m) along a radius for several m,
 # and its boundary profile p(d) in the limit m -> infinity, with the distance d to the rim
 # in units of m^(-1/2). writes data/plurality_boundary.npz and prints the peak of p(d).

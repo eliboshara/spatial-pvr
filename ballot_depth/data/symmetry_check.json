@@ -1,0 +1,50 @@
+{
+ "as drawn, K = 1": {
+  "one_sidedness_rms": 1.204283721670278,
+  "cosine_with_candidate_mean": -0.6329789059917575
+ },
+ "as drawn, K = 8": {
+  "one_sidedness_rms": 2.5520254705464587,
+  "cosine_with_candidate_mean": -0.7412398472034468
+ },
+ "as drawn, K = 32": {
+  "one_sidedness_rms": 2.871141351137245,
+  "cosine_with_candidate_mean": -0.8172293709127549
+ },
+ "as drawn, K = 128": {
+  "one_sidedness_rms": 0.40374153291772635,
+  "cosine_with_candidate_mean": -0.3629668066813394
+ },
+ "symmetric voters, K = 1": {
+  "one_sidedness_rms": 1.1583715854412469,
+  "cosine_with_candidate_mean": -0.6507308928999619
+ },
+ "symmetric voters, K = 8": {
+  "one_sidedness_rms": 2.483013197005119,
+  "cosine_with_candidate_mean": -0.7392222431317751
+ },
+ "symmetric voters, K = 32": {
+  "one_sidedness_rms": 2.7817522128883465,
+  "cosine_with_candidate_mean": -0.8613127054152355
+ },
+ "symmetric voters, K = 128": {
+  "one_sidedness_rms": 0.3601994646384348,
+  "cosine_with_candidate_mean": -0.44073031126679174
+ },
+ "symmetric candidates, K = 1": {
+  "one_sidedness_rms": 0.583356636221625,
+  "cosine_with_candidate_mean": -5.632133378449009e-05
+ },
+ "symmetric candidates, K = 8": {
+  "one_sidedness_rms": 0.901991041661385,
+  "cosine_with_candidate_mean": -1.1591787066962157e-06
+ },
+ "symmetric candidates, K = 32": {
+  "one_sidedness_rms": 0.9378801608031593,
+  "cosine_with_candidate_mean": -3.071289470549408e-05
+ },
+ "symmetric candidates, K = 128": {
+  "one_sidedness_rms": 0.20431611681124917,
+  "cosine_with_candidate_mean": 7.812393118862574e-06
+ }
+}
