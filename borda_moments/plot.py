@@ -62,7 +62,10 @@ def plot_square(data, res=40):
     unpack = lambda name: {(m, n): data[f"{name}_{m}_{n}"] for m in M_VALUES for n in N_VALUES}
     plt.rcdefaults()
     with plt.rc_context({**pl.print_rc(), "xtick.labelsize": 5.5, "ytick.labelsize": 5.5}):
-        fig = plt.figure(figsize=(SQUARE_WIDTH, 0.5 * SQUARE_WIDTH))
+        # constrained layout reserves room for each colorbar's tick labels, so they do not run into
+        # the panel to their right
+        fig = plt.figure(figsize=(SQUARE_WIDTH, 0.45 * SQUARE_WIDTH), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.01, h_pad=0.01, wspace=0.02, hspace=0.02)
         for k, (sub, (name, key)) in enumerate(zip(fig.subfigures(1, 2, wspace=0.04),
                                                    (("Mean", "mean_sq"), ("Variance", "var_sq")))):
             results = unpack(key)
@@ -72,7 +75,7 @@ def plot_square(data, res=40):
                     ax = axes[row, col]
                     im = ax.imshow(results[(m, n)].reshape(res, res), extent=[-1, 1, -1, 1], origin="lower",
                                    cmap="viridis", rasterized=True)
-                    cb = sub.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+                    cb = sub.colorbar(im, ax=ax, fraction=0.08, pad=0.03, aspect=15)
                     cb.locator = MaxNLocator(2)
                     cb.formatter = EngFormatter(sep="")
                     cb.update_ticks()
