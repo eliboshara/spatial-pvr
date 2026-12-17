@@ -1,4 +1,4 @@
-# draws figure 5 from data/calibration.npz into figures/calibration.pdf. left: mean normalized
+# draws figure 6 from data/calibration.npz into figures/calibration.pdf. left: mean normalized
 # first-place vote score against p_v/p_c for six pairs of voter and candidate distributions in the
 # plane, with m = 100 (open) and m = 1000 (filled) candidates; the diagonal is the limit of
 # theorem 4.3. right: slope of the log mean score against log p_v/p_c as m grows, in d dimensions;
@@ -36,8 +36,8 @@ def plot(res):
                 cnt = res[f"{name}_{m}_count"]
                 ok = cnt >= 150
                 a.plot(10 ** centers[ok], res[f"{name}_{m}_s1"][ok], linestyle="none", marker=mk,
-                       markersize=2.8 if mk != "*" else 4, markeredgewidth=0.6, color=pl.RULE_TERRA,
-                       markerfacecolor=pl.RULE_TERRA if filled else "white", zorder=3 if filled else 2)
+                       markersize=2.8 if mk != "*" else 4, markeredgewidth=0.6, color=pl.CLASS_RED,
+                       markerfacecolor=pl.CLASS_RED if filled else "white", zorder=3 if filled else 2)
         a.set_xscale("log")
         a.set_yscale("log")
         a.set_xlim(*lim)
@@ -45,11 +45,11 @@ def plot(res):
         a.set_xlabel("$p_v/p_c$ at the candidate")
         a.set_ylabel("Mean normalized first-place vote score")
         pl.light_grid(a, linewidth=0.5)
-        handles = [Line2D([], [], linestyle="none", marker=mk, color=pl.RULE_TERRA, markersize=3 if mk != "*" else 4.2,
+        handles = [Line2D([], [], linestyle="none", marker=mk, color=pl.CLASS_RED, markersize=3 if mk != "*" else 4.2,
                           label=label) for label, mk in PAIRS.values()]
         a.legend(handles=handles, loc="upper left", fontsize=5.3, frameon=False, handletextpad=0.3, borderaxespad=0.3,
                  title="Voters / candidates", title_fontsize=5.3, alignment="left")
-        cols = pl.ramp(pl.RULE_TERRA, lightness=LIGHTNESS)
+        cols = pl.ramp(pl.CLASS_RED, lightness=LIGHTNESS)
         for d, c in zip(res["dims"], cols):
             ms = res["dim_m"]
             y = [res[f"dim_{d}_{m}_slope"] for m in ms]

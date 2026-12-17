@@ -77,8 +77,8 @@ def plot():
     plt.rcdefaults()
     pl.vector_fonts()
     rng = np.random.default_rng(SEED)
-    panels = [("Candidates spread like the voters", sample_disc(M, rng)),
-              ("Candidates crowded at the center", sample_gaussian_disc(M, rng))]
+    panels = [("Uniform voters, Uniform candidates", sample_disc(M, rng)),
+              ("Uniform voters, Gaussian candidates", sample_gaussian_disc(M, rng))]
     cmap = LinearSegmentedColormap.from_list("rel", [pl.TEAL, NEUTRAL, pl.TERRA])
     norm = Normalize(-LOG2_LIM, LOG2_LIM)
     with plt.rc_context(pl.print_rc()):

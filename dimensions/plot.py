@@ -16,8 +16,10 @@ from common import plotting as pl
 
 RULES = ["sntv", "limited", "block", "kborda"]
 LABEL = {"sntv": "SNTV", "limited": "Limited vote, $K = 5$", "block": "Block vote, $K = k$", "kborda": "$k$-Borda"}
-STYLE = {"sntv": dict(color=pl.RULE_TERRA), "limited": dict(color=pl.VIOLET, linestyle=(0, (3, 1.5))),
-         "block": dict(color=pl.VIOLET), "kborda": dict(color=pl.RULE_OCHRE)}
+# one color per class (relatively proportional red, moderate-focused purple, concave brown); the two
+# relatively proportional rules differ by line style
+STYLE = {"sntv": dict(color=pl.CLASS_RED), "limited": dict(color=pl.CLASS_RED, linestyle=(0, (3, 1.5))),
+         "block": dict(color=pl.CLASS_PURPLE), "kborda": dict(color=pl.CLASS_BROWN)}
 ROWS = {"agree": "Candidates follow\nthe voters", "clash": "Candidates crowd\nthe center"}
 YTICKS = [0.1, 1, 10]
 

@@ -1,4 +1,4 @@
-# draws figure 6 from data/borda_centrism.npz into figures/borda_centrism.pdf and prints the
+# draws figure 7 from data/borda_centrism.npz into figures/borda_centrism.pdf and prints the
 # table of appendix b.4 (table 3). left: the expected borda score along rays from the center, relative to
 # its value at the center, for voters and candidates following the same distribution (the
 # highest profile over the rays of each electorate). right: for two gaussian blocs of voters at
@@ -6,7 +6,7 @@
 # grid point (s, sigma): provably center-monotone (black; theorem 4.2 covers point blocs with
 # s <= 1/3), numerically center-monotone (the expected borda score is nonincreasing along the axis
 # through the blocs and the perpendicular axis), or numerically approximately center-monotone
-# (leaving the center gains at most the percentage printed to the console, 0.32%, section 5.2).
+# (leaving the center gains at most the percentage printed to the console, 0.32%, section 5.3).
 import os
 import sys
 

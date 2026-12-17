@@ -20,11 +20,12 @@ def plot(res):
         fig, ax = plt.subplots(figsize=(width, 0.74 * width))
         x = np.array([r["vote_share"] for r in res])
         ax.plot([0.45, 0.85], [0.45, 0.85], color=pl.GRAY, linestyle="--", linewidth=0.8)
-        # both approval variants in violet, 5-approval dashed with hollow markers
-        look = [("sntv", pl.TERRA, "s", "-", True, "SNTV"),
-                ("kapproval_5", pl.VIOLET, "^", (0, (3, 1.5)), False, "$K$-approval, $K = 5$"),
-                ("kapproval_m10", pl.VIOLET, "^", "-", True, "$K$-approval, $K = k = 30$"),
-                ("kborda", pl.OCHRE, "D", "-", True, "$k$-Borda"),
+        # one color per class: the relatively proportional sntv and 5-approval in red (5-approval dashed
+        # with hollow markers), the moderate-focused block vote in purple and borda in brown
+        look = [("sntv", pl.CLASS_RED, "s", "-", True, "SNTV"),
+                ("kapproval_5", pl.CLASS_RED, "s", (0, (3, 1.5)), False, "$K$-approval, $K = 5$"),
+                ("kapproval_m10", pl.CLASS_PURPLE, "^", "-", True, "$K$-approval, $K = k = 30$"),
+                ("kborda", pl.CLASS_BROWN, "D", "-", True, "$k$-Borda"),
                 ("random_committee", pl.GRAY, "x", "-", True, "Random committee")]
         for rule, col, mk, ls, filled, label in look:
             y = np.array([r["seat_share"][rule] for r in res])

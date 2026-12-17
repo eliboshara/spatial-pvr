@@ -17,7 +17,7 @@ from common import plotting as pl
 N_VALUES, M_VALUES = [100, 500, 1000], [2, 5, 10]
 DISC_WIDTH, SQUARE_WIDTH = 0.9 * pl.TEXTWIDTH, pl.TEXTWIDTH
 FIGURES = os.path.join(HERE, "figures")
-COLORS = pl.ramp(pl.RULE_OCHRE, (0.82, 0.62, 0.40))  # n = 100, 500, 1000 from light to dark, the borda hue of the paper
+COLORS = pl.ramp(pl.CLASS_BROWN, (0.82, 0.62, 0.40))  # n = 100, 500, 1000 from light to dark, the borda hue of the paper
 
 
 def exact_variance(p1, p2, p3, n, m):

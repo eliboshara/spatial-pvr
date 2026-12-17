@@ -18,7 +18,7 @@ from common import plotting as pl
 LABELS = {"random_voters": "Random voter\npositions", "kborda": "$k$-Borda", "kapproval_m10": "$K$-approval,\n$K = m/10$",
           "sntv": "SNTV"}
 SHORT = {"random_voters": "Random", "kborda": "$k$-Borda", "kapproval_m10": "$K$-approval", "sntv": "SNTV"}
-COLORS = {"random_voters": pl.RULE_CHARCOAL, "kborda": pl.RULE_OCHRE, "kapproval_m10": pl.VIOLET, "sntv": pl.RULE_TERRA}
+COLORS = {"random_voters": pl.GRAY, "kborda": pl.CLASS_BROWN, "kapproval_m10": pl.CLASS_PURPLE, "sntv": pl.CLASS_RED}
 ORDER = ["sntv", "kapproval_m10", "kborda", "random_voters"]
 METRICS = ["Average pairwise\ndistance", "Minimum pairwise\ndistance", "Dissatisfaction", "Smallest wedge\n(radians)"]
 N, M_VALUES, TRIALS, QUAD_M = 500, [20, 100, 250, 500], 2500, 100

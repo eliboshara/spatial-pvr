@@ -1,4 +1,4 @@
-# do normalized scores follow p_v/p_c? (figure 5, appendix b.8)
+# do normalized scores follow p_v/p_c? (figure 6, appendix b.8)
 # part 1, the plane: six pairs of voter and candidate distributions, where voters and candidates
 # agree or clash: uniform voters on the unit disc with gaussian candidates (figure 4), three
 # factions with uniform candidates and the reverse, an elongated gaussian electorate with round
@@ -32,7 +32,7 @@ FACTIONS = dist.Mixture((0.5, 0.3, 0.2), 0.7 * np.c_[np.cos(np.deg2rad([90, 210,
 
 
 class DiscGauss:
-    # gaussian candidates conditioned on the unit disc, as in figures 4 and 7
+    # gaussian candidates conditioned on the unit disc, as in figures 4 and 5
     def sample(self, n, rng):
         return sample_gaussian_disc(n, rng)
 

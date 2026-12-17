@@ -14,7 +14,7 @@ from common import plotting as pl
 N, TRIALS, M_VALUES = 1000, 1000, [1, 5, 10, 25, 50, 100]
 WIDTH = 0.6 * pl.TEXTWIDTH
 # one hue (the borda ochre of the paper) from light to dark as the number of candidates grows
-COLORS = pl.ramp(pl.RULE_OCHRE, tuple(np.linspace(0.84, 0.32, len(M_VALUES))))
+COLORS = pl.ramp(pl.CLASS_BROWN, tuple(np.linspace(0.84, 0.32, len(M_VALUES))))
 
 
 def plot(data):

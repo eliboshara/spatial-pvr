@@ -13,10 +13,15 @@ TEAL, TERRA, VIOLET, OCHRE = "#00969e", "#bf4b2a", "#6a4ba3", "#a5821a"
 GRAY, INK, MUTED = "#8a8985", "#0b0b0b", "#52514e"
 # rule hues re-stepped so that every pair stays distinguishable under color-vision deficiency
 RULE_TERRA, RULE_OCHRE, RULE_CHARCOAL = "#b5401f", "#b8921c", "#454440"
+# one color per class of rules: red for relatively proportional rules (sntv, k-approval with a fixed
+# k), purple for moderate-focused ones (k-approval with k = m/10, the block vote) and brown for
+# concave ones (borda). the three pass the protan/deutan separation, lightness, chroma and contrast
+# checks of a palette validator; rules of one class are told apart by line style or marker.
+CLASS_RED, CLASS_PURPLE, CLASS_BROWN = "#de3c37", "#7c3eb3", "#7e3a06"
 
 RULE_LABEL = {"sntv": "SNTV", "kapproval_5": "$K$-approval, $K = 5$", "kapproval_m10": "$K$-approval, $K = m/10$",
               "kborda": "$k$-Borda", "random_committee": "Random committee"}
-RULE_COLOR = {"sntv": RULE_TERRA, "kapproval_5": VIOLET, "kapproval_m10": VIOLET, "kborda": RULE_OCHRE,
+RULE_COLOR = {"sntv": CLASS_RED, "kapproval_5": CLASS_RED, "kapproval_m10": CLASS_PURPLE, "kborda": CLASS_BROWN,
               "random_committee": RULE_CHARCOAL}
 
 
